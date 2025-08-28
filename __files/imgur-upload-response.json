@@ -1,0 +1,9 @@
+{
+  "data": {
+    "id": "abc123",
+    "deletehash": "delhash",
+    "link": "https://i.imgur.com/abc123.png"
+  },
+  "success": true,
+  "status": 200
+}

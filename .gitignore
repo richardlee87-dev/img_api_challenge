@@ -1,0 +1,20 @@
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+.mvn/wrapper/MavenWrapperDownloader.java
+# IDE
+.idea/
+.project
+.classpath
+.settings/
+.vscode/
+# OS
+.DS_Store
+Thumbs.db
+# Logs
+logs/
+*.log
+# Env
+.env

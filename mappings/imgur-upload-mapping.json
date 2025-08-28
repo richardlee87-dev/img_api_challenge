@@ -1,0 +1,13 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "/image"
+  },
+  "response": {
+    "status": 200,
+    "body": "{\"data\":{\"id\":\"abc123\",\"deletehash\":\"delhash\",\"link\":\"https://i.imgur.com/abc123.png\"},\"success\":true,\"status\":200}",
+    "headers": {
+      "Content-Type": "application/json"
+    }
+  }
+}

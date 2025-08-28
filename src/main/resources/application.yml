@@ -1,0 +1,51 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:imgdb;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driverClassName: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+logging:
+  level:
+    org.springframework.web: INFO
+    com.example.imgapi: DEBUG
+    io.github.resilience4j: INFO
+
+server:
+  port: 8080
+
+imgur:
+  base-url: https://api.imgur.com/3
+  client-id: ${IMGUR_CLIENT_ID:YOUR_IMGUR_CLIENT_ID_HERE}
+
+jwt:
+  secret: ${JWT_SECRET:DEV_DEV_DEV_DEV_DEV_DEV_DEV_DEV_DEV_DEV_DEV_DEV_DEV_DEV_DEV_DEV}
+  ttlSeconds: 3600
+
+# Resilience4j configuration for the 'imgurClient' instance
+resilience4j:
+  circuitbreaker:
+    instances:
+      imgurClient:
+        slidingWindowType: TIME_BASED
+        slidingWindowSize: 30 # seconds
+        permittedNumberOfCallsInHalfOpenState: 2
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+  retry:
+    instances:
+      imgurClient:
+        maxAttempts: 3
+        waitDuration: 300ms
+        retryExceptions:
+          - org.springframework.web.reactive.function.client.WebClientResponseException
+          - java.io.IOException
